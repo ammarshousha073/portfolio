@@ -56,6 +56,8 @@ export function Desk() {
         wins.forEach((w) => gsap.fromTo(w.firstElementChild, { scale: 1 }, { scale: 1.07, duration: 0.18, yoyo: true, repeat: 1 }));
       }) as (cb: () => void) => void,
     };
+    // Fetch the other two photos early, so changing him never shows an empty desk.
+    const early = gsap.delayedCall(2, () => POSES.slice(1).forEach((x) => { new Image().src = `/work/${x.n}.webp`; }));
     wins.forEach((w, i) => gsap.set(w, at("scatter", i)));
 
     const drags = throwable([...wins, ...tags], s, () => { mode.current = "free"; setShown("free"); });
@@ -93,7 +95,7 @@ export function Desk() {
         .to(".desk-name", { yPercent: 90, ease: "none" }, 0).to(".me", { yPercent: 16, ease: "none" }, 0).to(".desk-foot", { opacity: 0, ease: "none", duration: 0.2 }, 0);
     }
     return () => {
-      drags.forEach((d) => d.kill()); window.removeEventListener("resize", onResize); gsap.ticker.remove(tick);
+      early.kill(); drags.forEach((d) => d.kill()); window.removeEventListener("resize", onResize); gsap.ticker.remove(tick);
       if (onMove) s.removeEventListener("pointermove", onMove);
       wins.forEach((w) => { w.removeEventListener("pointerenter", enter); w.removeEventListener("pointerleave", leave); w.removeEventListener("focus", enter); w.removeEventListener("blur", leave); });
     };
