@@ -22,7 +22,7 @@ export function Stack() {
       let d = `M${p[0]}`;
       for (let i = 1; i < p.length; i++) {
         const [a, b] = p[i - 1], [x, y] = p[i];
-        d += Math.abs(y - b) < 8 ? ` C${a + (x - a) / 3},${b - 34} ${a + ((x - a) * 2) / 3},${b + 34} ${x},${y}` : Math.abs(x - a) < 8 && r.width > 860 ? ` L${r.width - 16},${b} C${r.width + 26},${b} ${r.width + 26},${y} ${r.width - 16},${y} L${x},${y}` : ` L${x},${y}`;
+        d += Math.abs(y - b) < 8 ? ` C${a + (x - a) / 3},${b - 34} ${a + ((x - a) * 2) / 3},${b + 34} ${x},${y}` : Math.abs(x - a) < 8 && window.innerWidth >= 900 ? ` L${r.width - 16},${b} C${r.width + 26},${b} ${r.width + 26},${y} ${r.width - 16},${y} L${x},${y}` : ` L${x},${y}`;
       }
       path.setAttribute("d", d);
     };
