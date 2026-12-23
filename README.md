@@ -1,5 +1,7 @@
 # Ammar Shousha, portfolio
 
+Live at https://ammar-shousha.vercel.app
+
 My work as a desk you can play with: pick up a project, throw it, put it in orbit, then scroll through all six.
 
 Built with Next.js 16, React 19, GSAP and Lenis. It exports to plain static files.

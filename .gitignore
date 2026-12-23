@@ -42,3 +42,4 @@ next-env.d.ts
 
 # original photos stay on this computer (raw files can carry location data)
 /public/images/
+/docs/*.zip
