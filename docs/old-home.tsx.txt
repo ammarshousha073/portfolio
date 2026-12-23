@@ -1,0 +1,344 @@
+import Image from "next/image";
+import {
+  ArrowRight,
+  Download,
+  Mail,
+} from "lucide-react";
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
+
+const technologies = [
+  {
+    name: "React.js",
+    symbol: "⚛",
+  },
+  {
+    name: "Node.js",
+    symbol: "⬡",
+  },
+  {
+    name: "Express.js",
+    symbol: "EX",
+  },
+  {
+    name: "MongoDB",
+    symbol: "◆",
+  },
+];
+
+export default function Home() {
+  return (
+    <main className="min-h-screen overflow-x-hidden bg-[#070707] text-white">
+
+      {/* ================= NAVBAR ================= */}
+
+      <header className="relative z-50 border-b border-white/[0.055]">
+        <nav className="mx-auto flex h-[62px] max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:px-12">
+
+          {/* Logo */}
+
+          <a
+            href="#home"
+            className="group flex items-center gap-3"
+          >
+            <span className="relative flex items-center gap-[3px]">
+              <span className="h-[5px] w-[5px] rounded-full bg-[#d4a94d]" />
+              <span className="h-[5px] w-[5px] rounded-full bg-[#d4a94d]" />
+              <span className="h-[5px] w-[5px] rounded-full bg-[#d4a94d]" />
+            </span>
+
+            <span className="text-[10px] font-medium tracking-[0.45em] text-[#d9b35e]">
+              AMMAR
+            </span>
+          </a>
+
+          {/* Navigation */}
+
+          <div className="hidden items-center gap-7 md:flex">
+            {navItems.map((item, index) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`relative py-2 text-[10px] transition-colors duration-300 ${
+                  index === 0
+                    ? "text-[#d9b35e]"
+                    : "text-white/55 hover:text-[#d9b35e]"
+                }`}
+              >
+                {item.label}
+
+                {index === 0 && (
+                  <span className="absolute -bottom-[10px] left-1/2 h-[1px] w-5 -translate-x-1/2 bg-[#d9b35e]" />
+                )}
+              </a>
+            ))}
+          </div>
+
+          {/* Download CV */}
+
+          <a
+            href="/Ammar-Mohammed-Shousha-CV.pdf"
+            download
+            className="flex items-center gap-2 border border-[#b99142]/50 px-4 py-2 text-[9px] text-[#d9b35e] transition-all duration-300 hover:border-[#d9b35e] hover:bg-[#d9b35e] hover:text-black"
+          >
+            <Download
+              size={12}
+              strokeWidth={1.5}
+            />
+
+            Download CV
+          </a>
+
+        </nav>
+      </header>
+
+      {/* ================= HERO ================= */}
+
+      <section
+        id="home"
+        className="relative mx-auto min-h-[calc(100vh-62px)] max-w-[1400px] px-3 py-3 sm:px-5 lg:px-7"
+      >
+
+        <div className="relative min-h-[calc(100vh-86px)] overflow-hidden border border-white/[0.08] bg-[#080808]">
+
+          {/* ================= BACKGROUND ================= */}
+
+          <div className="pointer-events-none absolute inset-0">
+
+            {/* Ambient glow */}
+
+            <div className="absolute left-[35%] top-[45%] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#b38332]/[0.025] blur-[120px]" />
+
+            {/* Gold dots */}
+
+            <span className="absolute left-[72%] top-[21%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]" />
+
+            <span className="absolute left-[79%] top-[29%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/70" />
+
+            <span className="absolute left-[86%] top-[24%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/50" />
+
+            <span className="absolute left-[67%] top-[54%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/60" />
+
+            <span className="absolute left-[92%] top-[58%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/50" />
+
+            <span className="absolute left-[74%] top-[68%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/40" />
+
+            {/* Decorative lines */}
+
+            <div className="absolute right-[4%] top-[38%] h-px w-24 bg-gradient-to-r from-transparent to-[#b99142]/30" />
+
+            <div className="absolute right-[7%] top-[59%] h-px w-16 bg-gradient-to-r from-transparent to-[#b99142]/20" />
+
+          </div>
+
+          {/* ================= CONTENT ================= */}
+
+          <div className="relative z-10 mx-auto grid min-h-[calc(100vh-86px)] max-w-[1250px] grid-cols-1 items-center px-7 py-12 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 lg:py-8">
+
+            {/* ================= LEFT ================= */}
+
+            <div className="relative z-30 max-w-[500px] pb-8 lg:pb-0">
+
+              {/* Label */}
+
+              <div className="mb-5 flex items-center gap-2">
+
+                <span className="h-[5px] w-[5px] rounded-full bg-[#d9b35e] shadow-[0_0_10px_rgba(217,179,94,0.6)]" />
+
+                <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-[#d9b35e]">
+                  Full Stack Developer
+                </span>
+
+              </div>
+
+              {/* Heading */}
+
+              <h1 className="font-serif leading-[0.9] tracking-[-0.035em]">
+
+                <span className="block text-[34px] text-white/95 sm:text-[42px]">
+                  Hi, I&apos;m
+                </span>
+
+                <span className="mt-1 block text-[57px] italic text-[#d9b35e] sm:text-[72px]">
+                  Ammar
+                </span>
+
+                <span className="mt-1 block text-[31px] text-white/90 sm:text-[42px]">
+                  Mohammed Shousha
+                </span>
+
+              </h1>
+
+              {/* Description */}
+
+              <p className="mt-7 max-w-[390px] text-[11px] leading-[1.75] text-white/45 sm:text-[12px]">
+                I build modern, scalable, and high-performance
+                web applications with clean code and great user
+                experiences.
+              </p>
+
+              {/* Technology Pills */}
+
+              <div className="mt-5 flex flex-wrap gap-2">
+
+                {technologies.map((technology) => (
+                  <span
+                    key={technology.name}
+                    className="flex items-center gap-1.5 border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 text-[8px] text-white/55 transition-all duration-300 hover:border-[#b99142]/40 hover:text-[#d9b35e]"
+                  >
+                    <span className="text-[9px] text-[#d9b35e]">
+                      {technology.symbol}
+                    </span>
+
+                    {technology.name}
+                  </span>
+                ))}
+
+              </div>
+
+              {/* Buttons */}
+
+              <div className="mt-7 flex items-center gap-3">
+
+                <a
+                  href="#projects"
+                  className="group flex items-center gap-3 bg-gradient-to-r from-[#b98b3d] to-[#d4aa58] px-5 py-2.5 text-[9px] font-medium text-[#090909] transition-all duration-300 hover:brightness-110"
+                >
+                  View My Work
+
+                  <ArrowRight
+                    size={12}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </a>
+
+                <a
+                  href="#contact"
+                  className="group flex items-center gap-2 border border-[#b99142]/40 px-5 py-2.5 text-[9px] text-[#d9b35e] transition-all duration-300 hover:border-[#d9b35e] hover:bg-[#d9b35e]/5"
+                >
+                  Let&apos;s Talk
+
+                  <Mail
+                    size={11}
+                    className="transition-transform duration-300 group-hover:scale-110"
+                  />
+                </a>
+
+              </div>
+
+              {/* Social Links */}
+
+              <div className="mt-8 flex items-center gap-5">
+
+                <a
+                  href="#"
+                  className="text-[9px] tracking-wide text-white/25 transition-colors hover:text-[#d9b35e]"
+                >
+                  LinkedIn
+                </a>
+
+                <a
+                  href="#"
+                  className="text-[9px] tracking-wide text-white/25 transition-colors hover:text-[#d9b35e]"
+                >
+                  GitHub
+                </a>
+
+                <a
+                  href="mailto:ammarshousha073@gmail.com"
+                  className="text-[9px] tracking-wide text-white/25 transition-colors hover:text-[#d9b35e]"
+                >
+                  Email
+                </a>
+
+              </div>
+
+            </div>
+
+            {/* ================= RIGHT IMAGE ================= */}
+
+            <div className="relative flex h-[560px] items-end justify-center lg:h-[650px]">
+
+              {/* GOLD RADIAL RINGS */}
+
+              <div className="pointer-events-none absolute right-[6%] top-[50%] aspect-square w-[500px] -translate-y-1/2">
+
+                <div className="absolute inset-0 rounded-full border border-[#b99142]/10" />
+
+                <div className="absolute inset-[7%] rounded-full border border-[#b99142]/10" />
+
+                <div className="absolute inset-[15%] rounded-full border border-[#b99142]/10" />
+
+                <div className="absolute inset-[23%] rounded-full border border-[#b99142]/10" />
+
+                <div className="absolute inset-[31%] rounded-full border border-[#b99142]/10" />
+
+                {/* Glow */}
+
+                <div className="absolute inset-[5%] rounded-full bg-[#b99142]/[0.025] blur-2xl" />
+
+                {/* Dots */}
+
+                <span className="absolute right-[12%] top-[22%] h-[3px] w-[3px] rounded-full bg-[#d9b35e]" />
+
+                <span className="absolute left-[11%] top-[53%] h-[3px] w-[3px] rounded-full bg-[#d9b35e]/80" />
+
+                <span className="absolute right-[19%] bottom-[18%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/60" />
+
+                <span className="absolute left-[31%] top-[8%] h-[2px] w-[2px] rounded-full bg-[#d9b35e]/60" />
+
+              </div>
+
+              {/* Person */}
+<div className="relative z-20 flex h-[600px] w-full items-end justify-center lg:h-[650px] lg:justify-end">
+
+  <div className="relative h-[520px] w-[390px] lg:h-[570px] lg:w-[430px]">
+
+    <Image
+      src="/images/ammar_cutout_clean.png"
+      alt="Ammar Mohammed Shousha"
+      fill
+      priority
+      sizes="430px"
+      className="object-contain object-bottom"
+    />
+
+  </div>
+
+  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_65%_50%,rgba(201,160,75,0.07),transparent_42%)]" />
+
+</div>
+            </div>
+
+          </div>
+
+          {/* ================= BOTTOM ================= */}
+
+          <div className="absolute bottom-4 right-5 z-30 hidden text-right sm:block">
+
+            <p className="text-[7px] uppercase tracking-[0.35em] text-white/20">
+              Available for opportunities
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ================= PLACEHOLDER SECTIONS ================= */}
+
+      <section id="about" className="hidden" />
+      <section id="skills" className="hidden" />
+      <section id="projects" className="hidden" />
+      <section id="experience" className="hidden" />
+      <section id="contact" className="hidden" />
+
+    </main>
+  );
+}
